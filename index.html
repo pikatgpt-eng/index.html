@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Spin Berhadiah</title>
+<style>
+body {text-align:center;background:black;color:white;font-family:Arial;}
+#wheel {width:300px;transition:4s;}
+button {padding:15px;margin-top:20px;background:green;color:white;border:none;}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 PUTAR & MENANGKAN HADIAH</h1>
+
+<img id="wheel" src="https://i.ibb.co/3W3dT6L/mystery-box.png">
+
+<br>
+<button onclick="spin()">SPIN</button>
+
+<h2 id="hasil"></h2>
+
+<a id="claim" href="https://heylink.me/pikatmaxwin" target="_blank" style="display:none;">
+<button>💰 CLAIM HADIAH</button>
+</a>
+
+<script>
+let hadiah = ["Rp10K","Rp25K","Rp50K","Bonus 100%","Free Spin"];
+
+function spin(){
+  let deg = Math.floor(Math.random()*360)+720;
+  document.getElementById("wheel").style.transform="rotate("+deg+"deg)";
+
+  setTimeout(()=>{
+    let random = hadiah[Math.floor(Math.random()*hadiah.length)];
+    document.getElementById("hasil").innerHTML="🎉 Kamu dapat: "+random;
+    document.getElementById("claim").style.display="block";
+  },4000);
+}
+</script>
+
+</body>
+</html>
