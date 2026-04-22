@@ -1,0 +1,68 @@
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+
+const prizes = [
+  "Rp 10.000",
+  "Rp 50.000",
+  "Rp 100.000",
+  "ZONK ❌",
+  "Rp 20.000",
+  "Rp 25.000 🎉",
+  "Rp 75.000",
+  "Bonus Spin"
+];
+
+let angle = 0;
+let spinning = false;
+
+function drawWheel() {
+  const arc = (2 * Math.PI) / prizes.length;
+
+  for (let i = 0; i < prizes.length; i++) {
+    const start = angle + i * arc;
+
+    ctx.beginPath();
+    ctx.fillStyle = i % 2 === 0 ? "#ffcc00" : "#ff6666";
+    ctx.moveTo(200, 200);
+    ctx.arc(200, 200, 200, start, start + arc);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(200, 200);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#000";
+    ctx.font = "14px Arial";
+    ctx.fillText(prizes[i], 180, 5);
+    ctx.restore();
+  }
+}
+
+function spinWheel() {
+  if (spinning) return;
+  spinning = true;
+
+  let spinTime = Math.random() * 3000 + 4000;
+  let start = 0;
+  let speed = 25;
+
+  let interval = setInterval(() => {
+    start += speed;
+    angle += speed * Math.PI / 180;
+
+    ctx.clearRect(0, 0, 400, 400);
+    drawWheel();
+
+    if (start >= spinTime) {
+      clearInterval(interval);
+      spinning = false;
+
+      const index = Math.floor(Math.random() * prizes.length);
+      alert("🎉 Kamu mendapatkan: " + prizes[index]);
+    }
+  }, 20);
+}
+
+document.getElementById("spin").addEventListener("click", spinWheel);
+
+drawWheel();
